@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Offerta riservata | Tizzone</title>
+<meta name="description" content="Barbecue, porta legna e fioriere in acciaio corten fatti a mano a Cagli. Offerta riservata a chi arriva dai video dei nostri amici creator.">
+<meta name="robots" content="noindex, follow">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<meta property="og:title" content="Tizzone | Offerta riservata">
+<meta property="og:description" content="Barbecue e arredi in acciaio corten fatti a mano. Usa il codice sconto del video.">
+<meta property="og:image" content="https://tizzone.it/img/og.jpg">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+  :root{
+    --bg:#F6F1E7; --surface:#FFFFFF; --surface-alt:#EFE7D8; --ink:#221C15; --ink-soft:#6E6255;
+    --line:#E2D7C3; --ember:#BD5327; --ember-strong:#9C4420; --ember-tint:#F1D9C7; --wa:#1F8F4E;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#18130E; --surface:#221A13; --surface-alt:#2B2117; --ink:#F3EADC; --ink-soft:#AB9B87;
+      --line:#3A2D20; --ember:#E38044; --ember-strong:#F5A570; --ember-tint:#3D2A1C; }
+  }
+  *{ box-sizing:border-box; }
+  [hidden]{ display:none !important; }
+  body{ margin:0; background:var(--bg); color:var(--ink); font-family:'Work Sans',system-ui,sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased; }
+  h1,h2,h3{ font-family:'Fraunces',Georgia,serif; font-weight:600; margin:0; text-wrap:balance; }
+  img{ max-width:100%; display:block; }
+  a{ color:inherit; }
+  .wrap{ max-width:1100px; margin:0 auto; padding:0 clamp(1rem,4vw,2.5rem); }
+  .top{ display:flex; align-items:center; justify-content:space-between; padding:1rem 0; }
+  .brand{ font-family:'Fraunces',serif; font-weight:600; font-size:1.35rem; text-decoration:none; display:flex; align-items:center; gap:.5rem; }
+  .brand img{ width:32px; height:32px; }
+  .top a.small{ font-size:.9rem; color:var(--ink-soft); }
+
+  .hero{ padding:1.5rem 0 2rem; }
+  .hero-grid{ display:grid; grid-template-columns:1.1fr .9fr; gap:2rem; align-items:center; }
+  @media (max-width:800px){ .hero-grid{ grid-template-columns:1fr; } }
+  .eyebrow{ font-family:'IBM Plex Mono',monospace; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--ember); margin:0 0 .7rem; }
+  .hero h1{ font-size:clamp(2.1rem,5vw,3.4rem); line-height:1.05; font-style:italic; font-weight:500; margin-bottom:.9rem; }
+  .hero p{ color:var(--ink-soft); font-size:1.05rem; max-width:44ch; margin:0; }
+  .hero-img img{ border-radius:8px; aspect-ratio:4/3; object-fit:cover; width:100%; }
+
+  .coupon{ margin-top:1.5rem; border:2px dashed var(--ember); background:var(--ember-tint); border-radius:8px; padding:1rem 1.2rem; display:flex; flex-wrap:wrap; align-items:center; gap:.8rem 1.2rem; }
+  .coupon .lab{ font-size:.9rem; }
+  .coupon .code{ font-family:'IBM Plex Mono',monospace; font-size:1.5rem; font-weight:500; letter-spacing:.08em; color:var(--ember-strong); }
+  .coupon button{ font:inherit; font-size:.85rem; border:1px solid var(--ember); background:transparent; color:var(--ember-strong); border-radius:4px; padding:.35rem .8rem; cursor:pointer; }
+  .coupon-form{ margin-top:1.5rem; display:flex; gap:.5rem; flex-wrap:wrap; }
+  .coupon-form input{ font:inherit; padding:.6rem .8rem; border:1px solid var(--line); border-radius:4px; background:var(--surface); color:var(--ink); text-transform:uppercase; }
+
+  .steps{ display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; padding:1.5rem 0 2.5rem; border-bottom:1px solid var(--line); }
+  @media (max-width:700px){ .steps{ grid-template-columns:1fr; } }
+  .step{ display:flex; gap:.8rem; align-items:flex-start; font-size:.95rem; }
+  .step b{ flex:0 0 auto; width:1.9rem; height:1.9rem; border-radius:50%; background:var(--ember); color:#fff; display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono',monospace; }
+
+  .products{ padding:2.5rem 0 3rem; }
+  .products h2{ font-size:clamp(1.7rem,3vw,2.3rem); margin-bottom:1.5rem; }
+  .grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:1.4rem; }
+  .card{ background:var(--surface); border:1px solid var(--line); border-radius:8px; overflow:hidden; display:flex; flex-direction:column; }
+  .card img{ aspect-ratio:4/3; object-fit:cover; width:100%; }
+  .card-body{ padding:1rem 1.1rem 1.2rem; display:flex; flex-direction:column; gap:.4rem; flex:1; }
+  .card h3{ font-size:1.3rem; }
+  .card .desc{ color:var(--ink-soft); font-size:.9rem; margin:0; flex:1; }
+  .price{ display:flex; align-items:baseline; gap:.6rem; margin:.3rem 0 .5rem; }
+  .price .old{ color:var(--ink-soft); text-decoration:line-through; font-size:.95rem; }
+  .price .new{ font-family:'Fraunces',serif; font-size:1.45rem; font-weight:600; color:var(--ember-strong); }
+  .price .note{ font-size:.75rem; color:var(--ink-soft); }
+  .btns{ display:flex; flex-direction:column; gap:.5rem; }
+  .btn{ display:flex; align-items:center; justify-content:center; gap:.5rem; font-weight:600; font-size:.95rem; padding:.75rem 1rem; border-radius:5px; text-decoration:none; border:1px solid transparent; }
+  .btn-buy{ background:var(--ember); color:#FBF3EA; }
+  .btn-buy:hover{ background:var(--ember-strong); }
+  .btn-quote{ background:var(--wa); color:#fff; }
+  .btn-quote:hover{ filter:brightness(.92); }
+  .btn-ghost{ border-color:var(--line); color:var(--ink); font-weight:500; }
+  .btn svg{ width:18px; height:18px; fill:currentColor; }
+
+  .help{ background:var(--surface-alt); padding:2.5rem 0; text-align:center; }
+  .help h2{ font-size:1.8rem; margin-bottom:.6rem; }
+  .help p{ color:var(--ink-soft); margin:0 auto 1.2rem; max-width:52ch; }
+  .help .row{ display:flex; gap:.8rem; justify-content:center; flex-wrap:wrap; }
+  footer{ padding:1.5rem 0 5rem; font-size:.82rem; color:var(--ink-soft); text-align:center; }
+  .sticky-wa{ position:fixed; right:1rem; bottom:1rem; z-index:30; border-radius:50px; box-shadow:0 8px 24px rgba(0,0,0,.25); }
+</style>
+</head>
+<body>
+
+<div class="wrap top">
+  <a class="brand" href="index.html"><img src="img/favicon.png" alt="">Tizzone</a>
+  <a class="small" href="index.html">Vedi tutto il catalogo</a>
+</div>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow" id="hello">Offerta riservata</p>
+      <h1>Barbecue e arredi in acciaio corten, fatti a mano a Cagli.</h1>
+      <p>Hai visto i nostri pezzi nel video? Qui trovi i modelli, il tuo sconto è già pronto. Puoi comprare subito online oppure chiederci un preventivo su misura.</p>
+
+      <div class="coupon" id="coupon" hidden>
+        <span class="lab">Il tuo codice sconto</span>
+        <span class="code" id="code"></span>
+        <span class="lab" id="pct"></span>
+        <button type="button" id="copy">Copia</button>
+      </div>
+
+      <form class="coupon-form" id="coupon-form" hidden>
+        <input id="code-input" placeholder="Hai un codice sconto?" aria-label="Codice sconto" autocomplete="off">
+        <button class="btn btn-ghost" type="submit">Applica</button>
+      </form>
+    </div>
+    <div class="hero-img"><img src="img/ulivo-1.jpg" alt="Braciere Ulivo in acciaio corten"></div>
+  </div>
+</section>
+
+<div class="wrap steps">
+  <div class="step"><b>1</b><span>Scegli il modello che ti piace qui sotto.</span></div>
+  <div class="step"><b>2</b><span>Premi <strong>Acquista online</strong> (lo sconto si applica da solo) o <strong>Chiedi preventivo</strong>.</span></div>
+  <div class="step"><b>3</b><span>Prepariamo il tuo pezzo a mano e te lo spediamo in tutta Italia.</span></div>
+</div>
+
+<section class="products">
+  <div class="wrap">
+    <h2>Scegli il tuo pezzo</h2>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="help">
+  <div class="wrap">
+    <h2>Vuoi qualcosa su misura?</h2>
+    <p>Misure diverse, incisioni, un nome o un disegno tuo: scrivici e ti facciamo un preventivo. Il codice sconto vale anche per i pezzi su misura.</p>
+    <div class="row">
+      <a class="btn btn-quote" id="help-wa" href="https://wa.me/393520599909">Scrivici su WhatsApp</a>
+      <a class="btn btn-ghost" id="help-mail" href="mailto:info@tizzone.it">info@tizzone.it</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Tizzone · Via dei Finale 20, 61043 Cagli (PU) · P.IVA IT02648860415 · <a href="privacy.html">Privacy</a>
+</footer>
+
+<a class="btn btn-quote sticky-wa" id="sticky-wa" href="https://wa.me/393520599909" aria-label="Scrivici su WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg>
+  WhatsApp
+</a>
+
+<script>
+/* =====================================================================
+   BLOGGER: un rigo per ogni blogger.
+   Il link da dare al blogger è:  https://tizzone.it/offerta.html?b=NOME
+   (es. https://tizzone.it/offerta.html?b=esempio)
+   - nome:   come vuoi chiamarlo nella pagina
+   - codice: lo stesso codice creato su Stripe (codice promozionale)
+   - sconto: percentuale
+   ===================================================================== */
+const BLOGGER = {
+  esempio: { nome: "Blogger di esempio", codice: "ESEMPIO10", sconto: 10 }
+};
+
+/* =====================================================================
+   PRODOTTI. "stripe" = link di pagamento Stripe (Payment Link).
+   Lascia "" per i prodotti che si vendono solo su preventivo:
+   in quel caso il pulsante "Acquista online" non compare.
+   ===================================================================== */
+const PRODOTTI = [
+  { nome: "Ulivo", img: "img/ulivo-1.jpg", prezzo: 3250, da: false, desc: "Braciere scultoreo con carrello di servizio abbinato e ulivo a taglio laser. Braciere 100×100 cm.", stripe: "" },
+  { nome: "Tizzone Cervo", img: "img/cervo-1.jpg", prezzo: 1480, da: false, desc: "Un cervo quasi a grandezza naturale in corten traforato, con corpo brace estraibile. L 121 × H 147 cm.", stripe: "" },
+  { nome: "Griglia", img: "img/griglia.jpg", prezzo: 349, da: false, desc: "Griglia pesante in acciaio al carbonio da 10 mm, 45×45 cm.", stripe: "" },
+  { nome: "Coperchio", img: "img/coperchio.jpg", prezzo: 199, da: false, desc: "Coperchio in ferro verniciato per coprire il piano del barbecue.", stripe: "" },
+  { nome: "Utensili", img: "img/utensili.jpg", prezzo: 50, da: false, desc: "Set di spatole in acciaio inox con manico in legno.", stripe: "" },
+  { nome: "Cubo", img: "img/cubo-1.jpg", prezzo: 170, da: true, desc: "Porta legna a cassa in corten da 3 mm. 33×33×33 cm o 44×44×33 cm.", stripe: "" },
+  { nome: "Fiamma", img: "img/fiamma-1.jpg", prezzo: 195, da: true, desc: "Porta legna aperto con fiancate traforate a motivo di fiamma e maniglia.", stripe: "" },
+  { nome: "Fioriera", img: "img/fioriera-1.jpg", prezzo: 259.99, da: true, desc: "Fioriera in corten saldata e rifinita a mano, in tante misure.", stripe: "" }
+];
+
+const WA = "393520599909";
+const MAIL = "info@tizzone.it";
+const KEY = "tizzone_blogger";
+
+/* Trova il blogger: dal link (?b=...) oppure ricordato dalla visita precedente (60 giorni) */
+function trovaBlogger(){
+  const p = new URLSearchParams(location.search);
+  let id = (p.get("b") || p.get("ref") || "").toLowerCase().trim();
+  if (id && BLOGGER[id]) {
+    try { localStorage.setItem(KEY, JSON.stringify({ id, t: Date.now() })); } catch(e){}
+    return id;
+  }
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (s && BLOGGER[s.id] && Date.now() - s.t < 60*864e5) return s.id;
+  } catch(e){}
+  return null;
+}
+function daCodice(c){
+  c = (c||"").toUpperCase().trim();
+  return Object.keys(BLOGGER).find(k => BLOGGER[k].codice.toUpperCase() === c) || null;
+}
+
+let bid = trovaBlogger();
+
+function euro(n){
+  const [i, d] = (Math.round(n * 100) / 100).toFixed(2).split(".");
+  return "€ " + i.replace(/\B(?=(\d{3})+(?!\d))/g, ".") + (d === "00" ? "" : "," + d);
+}
+
+function msg(prodotto){
+  const b = bid && BLOGGER[bid];
+  let t = prodotto
+    ? `Ciao! Vorrei un preventivo per "${prodotto}".`
+    : "Ciao! Vorrei informazioni sui vostri prodotti.";
+  if (b) t += ` Ho il codice sconto ${b.codice} (dal video di ${b.nome}).`;
+  return t;
+}
+
+function render(){
+  const b = bid && BLOGGER[bid];
+  document.getElementById("coupon").hidden = !b;
+  document.getElementById("coupon-form").hidden = !!b;
+  if (b) {
+    document.getElementById("code").textContent = b.codice;
+    document.getElementById("pct").textContent = `−${b.sconto}% su tutto`;
+    document.getElementById("hello").textContent = `Offerta riservata · dal video di ${b.nome}`;
+  }
+  const grid = document.getElementById("grid");
+  grid.innerHTML = "";
+  PRODOTTI.forEach(p => {
+    const scontato = b ? Math.round(p.prezzo * (100 - b.sconto)) / 100 : null;
+    let buy = "";
+    if (p.stripe) {
+      const url = new URL(p.stripe);
+      if (b) url.searchParams.set("prefilled_promo_code", b.codice);
+      url.searchParams.set("client_reference_id", bid || "sito");
+      buy = `<a class="btn btn-buy" href="${url}">Acquista online</a>`;
+    }
+    const wa = `https://wa.me/${WA}?text=${encodeURIComponent(msg(p.nome))}`;
+    const mail = `mailto:${MAIL}?subject=${encodeURIComponent("Preventivo " + p.nome)}&body=${encodeURIComponent(msg(p.nome))}`;
+    const card = document.createElement("article");
+    card.className = "card";
+    card.innerHTML = `
+      <img src="${p.img}" alt="${p.nome}" loading="lazy">
+      <div class="card-body">
+        <h3>${p.nome}</h3>
+        <p class="desc">${p.desc}</p>
+        <div class="price">
+          ${b ? `<span class="old">${p.da ? "da " : ""}${euro(p.prezzo)}</span><span class="new">${euro(scontato)}</span><span class="note">con ${b.codice}</span>`
+              : `<span class="new">${p.da ? "da " : ""}${euro(p.prezzo)}</span>`}
+        </div>
+        <div class="btns">
+          ${buy}
+          <a class="btn btn-quote" href="${wa}">Chiedi preventivo su WhatsApp</a>
+          <a class="btn btn-ghost" href="${mail}">Chiedi per email</a>
+        </div>
+      </div>`;
+    grid.appendChild(card);
+  });
+  const waAll = `https://wa.me/${WA}?text=${encodeURIComponent(msg(null))}`;
+  document.getElementById("help-wa").href = waAll;
+  document.getElementById("sticky-wa").href = waAll;
+  document.getElementById("help-mail").href = `mailto:${MAIL}?subject=Richiesta%20informazioni&body=${encodeURIComponent(msg(null))}`;
+}
+
+document.getElementById("copy").addEventListener("click", () => {
+  const c = document.getElementById("code").textContent;
+  navigator.clipboard && navigator.clipboard.writeText(c);
+  document.getElementById("copy").textContent = "Copiato ✓";
+});
+document.getElementById("coupon-form").addEventListener("submit", e => {
+  e.preventDefault();
+  const id = daCodice(document.getElementById("code-input").value);
+  if (id) { bid = id; try { localStorage.setItem(KEY, JSON.stringify({ id, t: Date.now() })); } catch(e){} render(); }
+  else { document.getElementById("code-input").value = ""; document.getElementById("code-input").placeholder = "Codice non valido, riprova"; }
+});
+
+render();
+</script>
+</body>
+</html>
