@@ -5,7 +5,7 @@
    ===================================================================== */
 
 /* BLOGGER: un rigo per ogni blogger.
-   Link da dare al blogger:  https://tizzone.it/offerta.html?b=NOME
+   Link da dare al blogger:  https://tizzone.it/?b=NOME  (funziona anche il vecchio tizzone.it/offerta.html?b=NOME)
    - nome:   come compare nella pagina
    - codice: lo stesso codice promozionale creato su Stripe
    - sconto: percentuale
