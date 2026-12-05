@@ -97,7 +97,7 @@ function renderPage(){
     </div>`;
 
   document.querySelectorAll(".thumbs button").forEach(btn => btn.addEventListener("click", () => { foto = +btn.dataset.f; updateFoto(); }));
-  document.querySelectorAll(".opt input").forEach(r => r.addEventListener("change", () => { sel = +r.value; update(); }));
+  document.querySelectorAll(".opt input").forEach(r => r.addEventListener("change", () => { sel = +r.value; if (p.varianti[sel].foto != null) { foto = p.varianti[sel].foto; updateFoto(); } update(); }));
   const s = document.getElementById("var-select");
   if (s) s.addEventListener("change", () => { sel = +s.value; update(); });
   renderCodeBox();

@@ -28,19 +28,20 @@ const CONSEGNA = {
 
 /* PRODOTTI
    - pronta: true se il pezzo è già pronto in magazzino (spedizione in 5 giorni)
+   - foto: la prima foto è quella che compare nella lista prodotti
    - varianti: ogni misura/versione ha prezzo, spedizione (in euro) e link Stripe.
      spedizione: null = da confermare (si chiede il preventivo)
      stripe: ""  = per ora solo su preventivo (il pulsante "Acquista online" non compare) */
 const PRODOTTI = [
   { id: "ulivo", nome: "Ulivo", categoria: "Barbecue scultura · acciaio corten, taglio laser",
-    foto: ["img/ulivo-1.jpg","img/ulivo-2.jpg","img/ulivo-3.jpg","img/ulivo-4.jpg","img/ulivo-5.jpg","img/ulivo-6.jpg"],
+    foto: ["img/ulivo-giardino.jpg","img/ulivo-braciere-colline.jpg","img/ulivo-lago.jpg","img/ulivo-paella.jpg","img/ulivo-banco.jpg","img/ulivo-1.jpg","img/ulivo-2.jpg","img/ulivo-3.jpg","img/ulivo-4.jpg","img/ulivo-5.jpg","img/ulivo-6.jpg"],
     breve: "Braciere scultoreo con banco di servizio abbinato e ulivo a taglio laser.",
     desc: "Braciere scultoreo in acciaio corten con base a colonna e banco di servizio abbinato, decorato con un ulivo a taglio laser. Piano superiore con griglia removibile per la cottura, cassetto per la cenere e valvola per regolare l'aria. Banco con ripiani aperti per legna e utensili. Pezzo unico, saldato e rifinito a mano.",
     pronta: false,
     varianti: [
-      { nome: "Set completo: braciere + banco", misure: "Braciere 100×100 cm, H 91/105 cm · Banco 100×50×65 cm", prezzo: 3250, spedizione: 120, stripe: "" },
-      { nome: "Solo braciere", misure: "100×100 cm, H 91/105 cm", prezzo: 2400, spedizione: 70, stripe: "" },
-      { nome: "Solo banco", misure: "100×50×65 cm", prezzo: 850, spedizione: 50, stripe: "" }
+      { nome: "Set completo: braciere + banco", foto: 0, misure: "Braciere 100×100 cm, H 91/105 cm · Banco 100×50×65 cm", prezzo: 3250, spedizione: 120, stripe: "" },
+      { nome: "Solo braciere", foto: 1, misure: "100×100 cm, H 91/105 cm", prezzo: 2400, spedizione: 70, stripe: "" },
+      { nome: "Solo banco", foto: 4, misure: "100×50×65 cm", prezzo: 850, spedizione: 50, stripe: "" }
     ] },
   { id: "cervo", nome: "Tizzone Cervo", categoria: "Barbecue scultura · acciaio corten, taglio laser",
     foto: ["img/cervo-1.jpg","img/cervo-2.jpg","img/cervo-3.jpg","img/cervo-4.jpg","img/cervo-5.jpg"],
