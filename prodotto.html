@@ -42,8 +42,8 @@
 
 <script src="shop.js"></script>
 <script>
-const bid = trovaBlogger();
-const b = bid && BLOGGER[bid];
+let bid = trovaBlogger();
+let b = bid && BLOGGER[bid];
 const id = new URLSearchParams(location.search).get("p");
 const p = PRODOTTI.find(x => x.id === id);
 let sel = 0, foto = 0;
@@ -52,6 +52,7 @@ if (!p) location.replace("offerta.html");
 
 function renderPage(){
   document.title = `${p.nome} | Tizzone`;
+  document.getElementById("coupon-bar").hidden = true;
   if (!b && spedizioneGratis()) {
     const bar = document.getElementById("coupon-bar");
     bar.hidden = false;
@@ -85,6 +86,7 @@ function renderPage(){
       <h1>${p.nome}${p.pronta ? '<span class="badge">Pronta consegna</span>' : ""}</h1>
       <p class="lead">${p.desc}</p>
       ${opts}
+      <div class="code-box" id="code-box"></div>
       <div class="sum" id="sum"></div>
       <div class="btns" id="btns"></div>
       <div class="delivery">
@@ -98,7 +100,32 @@ function renderPage(){
   document.querySelectorAll(".opt input").forEach(r => r.addEventListener("change", () => { sel = +r.value; update(); }));
   const s = document.getElementById("var-select");
   if (s) s.addEventListener("change", () => { sel = +s.value; update(); });
+  renderCodeBox();
   updateFoto(); update();
+}
+
+function renderCodeBox(){
+  const box = document.getElementById("code-box");
+  if (b) {
+    box.innerHTML = `<div class="code-ok"><span>✓ Codice <b>${b.codice}</b> applicato: −${b.sconto}%${b.omaggio ? ` + ${testoOmaggio(bid)} in omaggio` : ""}</span><button type="button" id="code-remove">Rimuovi</button></div>`;
+    document.getElementById("code-remove").addEventListener("click", () => {
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      bid = null; b = null; renderPage();
+    });
+  } else {
+    box.innerHTML = `
+      <form class="code-form" id="code-form">
+        <label for="code-input">Hai un codice sconto?</label>
+        <div><input id="code-input" placeholder="Scrivi il codice" autocomplete="off"><button class="btn btn-ghost" type="submit">Applica</button></div>
+        <small id="code-err" class="code-err" hidden>Codice non valido, controlla e riprova.</small>
+      </form>`;
+    document.getElementById("code-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const id = daCodice(document.getElementById("code-input").value);
+      if (id) { bid = id; b = BLOGGER[id]; salvaBlogger(id); renderPage(); }
+      else document.getElementById("code-err").hidden = false;
+    });
+  }
 }
 
 function updateFoto(){

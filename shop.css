@@ -108,3 +108,11 @@
   .ship.free{ color:var(--wa); }
   .ship s{ color:var(--ink-soft); }
   .sum-row > span:last-child{ white-space:nowrap; text-align:right; }
+  .code-box{ margin-bottom:1rem; }
+  .code-form label{ display:block; font-weight:600; font-size:.9rem; margin-bottom:.4rem; }
+  .code-form div{ display:flex; gap:.5rem; }
+  .code-form input{ flex:1; min-width:0; font:inherit; padding:.65rem .8rem; border:1px solid var(--line); border-radius:5px; background:var(--surface); color:var(--ink); text-transform:uppercase; }
+  .code-err{ color:#B3261E; display:block; margin-top:.35rem; }
+  .code-ok{ display:flex; justify-content:space-between; align-items:center; gap:.8rem; background:var(--ember-tint); border:1px dashed var(--ember); border-radius:6px; padding:.65rem .85rem; font-size:.9rem; }
+  .code-ok b{ font-family:'IBM Plex Mono',monospace; color:var(--ember-strong); }
+  .code-ok button{ font:inherit; font-size:.8rem; background:none; border:none; color:var(--ink-soft); text-decoration:underline; cursor:pointer; white-space:nowrap; }
