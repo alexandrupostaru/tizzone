@@ -20,8 +20,8 @@
     <li><a href="catalogo.html#accessori">Accessori</a></li>
     <li><a href="catalogo.html#portalegna">Porta legna</a></li>
     <li><a href="catalogo.html#fioriere">Fioriere</a></li>
-    <li><a href="catalogo.html#valori">Filosofia</a></li>
-    <li><a href="catalogo.html#contatti">Contatti</a></li>
+    <li><a href="filosofia.html">Filosofia</a></li>
+    <li><a href="contatti.html">Contatti</a></li>
   </ul>
 </nav>
 
@@ -68,7 +68,7 @@ function renderPage(){
   if (b) {
     const bar = document.getElementById("coupon-bar");
     bar.hidden = false;
-    bar.innerHTML = `Codice <b>${b.codice}</b> attivo: −${b.sconto}%${b.omaggio ? ` + ${testoOmaggio(bid)} in omaggio` : ""}${spedizioneGratis() ? " · spedizione gratis" : ""}`;
+    bar.innerHTML = `Codice <b>${b.codice}</b> attivo: −${b.sconto}% su tutto${b.omaggio ? ` · ${frasOmaggio(bid)}` : ""}${spedizioneGratis() ? " · spedizione gratis" : ""}`;
   }
   const many = p.varianti.length > 4;
   const opts = p.varianti.length === 1 ? "" : `
@@ -122,11 +122,12 @@ function update(){
   const prezzo = v.prezzo, finale = scontato(prezzo, bid);
   const sped = v.spedizione, gratis = spedizioneGratis() && sped != null;
   const tot = finale + (gratis ? 0 : (sped || 0));
-  const omaggio = valoreOmaggio(bid);
+  const omaggio = valoreOmaggio(bid, v);
   const risparmio = (prezzo - finale) + (gratis ? sped : 0) + omaggio;
   document.getElementById("sum").innerHTML = `
     <div class="sum-row"><span>${p.varianti.length > 1 ? v.nome : "Prezzo"}</span><span>${euro(prezzo)}</span></div>
     ${b ? `<div class="sum-row disc"><span>Sconto ${b.codice} (−${b.sconto}%)</span><span>− ${euro(prezzo - finale)}</span></div>` : ""}
+    ${b && b.omaggio && !omaggio && p.varianti.some(x => x.omaggio) ? `<div class="sum-row hint"><span>🎁 Scegli "${p.varianti.find(x => x.omaggio).nome}" per avere ${testoOmaggio(bid)} in omaggio</span></div>` : ""}
     ${omaggio ? `<div class="sum-row disc"><span>🎁 In omaggio: ${testoOmaggio(bid)}</span><span><s class="muted">${euro(omaggio)}</s> Gratis</span></div>` : ""}
     <div class="sum-row ${gratis ? "disc" : ""}"><span>Spedizione${gratis ? ` gratis fino al ${dataFinePromo()}` : ""}</span><span>${sped == null ? '<span class="muted">da confermare</span>' : gratis ? `<s class="muted">${euro(sped)}</s> Gratis` : euro(sped)}</span></div>
     <div class="sum-row tot"><span>Totale</span><span>${euro(tot)}${sped == null ? " + sped." : ""}</span></div>
@@ -135,11 +136,11 @@ function update(){
   const buy = linkStripe(bid, v.stripe);
   document.getElementById("btns").innerHTML = `
     ${buy ? `<a class="btn btn-buy" href="${buy}">Acquista online · ${euro(tot)}</a>` : ""}
-    <a class="btn btn-quote" href="${linkWA(bid, nome)}">Chiedi preventivo su WhatsApp</a>
-    <a class="btn btn-ghost" href="${linkMail(bid, nome)}">Chiedi per email</a>`;
-  document.getElementById("help-wa").href = linkWA(bid, nome);
-  document.getElementById("sticky-wa").href = linkWA(bid, nome);
-  document.getElementById("help-mail").href = linkMail(bid, nome);
+    <a class="btn btn-quote" href="${linkWA(bid, nome, v)}">Chiedi preventivo su WhatsApp</a>
+    <a class="btn btn-ghost" href="${linkMail(bid, nome, v)}">Chiedi per email</a>`;
+  document.getElementById("help-wa").href = linkWA(bid, nome, v);
+  document.getElementById("sticky-wa").href = linkWA(bid, nome, v);
+  document.getElementById("help-mail").href = linkMail(bid, nome, v);
 }
 
 if (p) renderPage();
