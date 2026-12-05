@@ -14,12 +14,12 @@
 <div class="coupon-bar" id="coupon-bar" hidden></div>
 
 <div class="wrap top">
-  <a class="brand" href="offerta.html"><img src="img/favicon.png" alt="">Tizzone</a>
-  <a class="small" href="index.html">Vedi tutto il catalogo</a>
+  <a class="brand" href="./"><img src="img/favicon.png" alt="">Tizzone</a>
+  <a class="small" href="catalogo.html">Vedi tutto il catalogo</a>
 </div>
 
 <main class="wrap">
-  <a class="back" href="offerta.html">← Tutti i prodotti</a>
+  <a class="back" href="./">← Tutti i prodotti</a>
   <div class="pd" id="pd"></div>
 </main>
 
@@ -48,7 +48,7 @@ const id = new URLSearchParams(location.search).get("p");
 const p = PRODOTTI.find(x => x.id === id);
 let sel = 0, foto = 0;
 
-if (!p) location.replace("offerta.html");
+if (!p) location.replace("./");
 
 function renderPage(){
   document.title = `${p.nome} | Tizzone`;
