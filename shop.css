@@ -116,3 +116,24 @@
   .code-ok{ display:flex; justify-content:space-between; align-items:center; gap:.8rem; background:var(--ember-tint); border:1px dashed var(--ember); border-radius:6px; padding:.65rem .85rem; font-size:.9rem; }
   .code-ok b{ font-family:'IBM Plex Mono',monospace; color:var(--ember-strong); }
   .code-ok button{ font:inherit; font-size:.8rem; background:none; border:none; color:var(--ink-soft); text-decoration:underline; cursor:pointer; white-space:nowrap; }
+
+  /* ---------- apertura con foto ---------- */
+  .hero2{ display:grid; grid-template-columns:1fr; grid-template-areas:"photo" "text"; }
+  .h2-photo{ grid-area:photo; position:relative; height:min(78vh,620px); overflow:hidden; }
+  .h2-photo img{ width:100%; height:100%; object-fit:cover; object-position:50% 60%; }
+  .h2-photo::after{ content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(20,14,8,.85) 0%, rgba(20,14,8,.35) 35%, transparent 60%); }
+  .h2-cap{ grid-area:photo; align-self:end; position:relative; z-index:1; padding:0 clamp(1rem,4vw,2.5rem) 1.4rem; color:#fff; }
+  .h2-cap .eyebrow{ color:#F5C9A8; }
+  .h2-cap h1{ font-size:clamp(2rem,7vw,3.4rem); line-height:1.05; font-style:italic; font-weight:500; text-shadow:0 2px 16px rgba(0,0,0,.4); }
+  .h2-text{ grid-area:text; padding:1.4rem clamp(1rem,4vw,2.5rem) 2rem; }
+  .h2-text .lead{ color:var(--ink-soft); font-size:1.05rem; max-width:46ch; margin:0; }
+  .h2-cta{ margin-top:1.2rem; display:inline-flex; }
+  @media (min-width:860px){
+    .hero2{ grid-template-columns:1fr 1fr; grid-template-areas:"cap photo" "text photo"; grid-template-rows:auto 1fr; max-width:1300px; margin:0 auto; min-height:min(88vh,760px); }
+    .h2-photo{ height:auto; min-height:100%; }
+    .h2-photo::after{ background:linear-gradient(to right, rgba(20,14,8,.15), transparent 30%); }
+    .h2-cap{ grid-area:cap; align-self:end; color:var(--ink); padding:3rem 3rem 0 clamp(1.5rem,4vw,3rem); }
+    .h2-cap .eyebrow{ color:var(--ember); }
+    .h2-cap h1{ font-size:clamp(2.4rem,4vw,3.6rem); text-shadow:none; }
+    .h2-text{ padding:1.2rem 3rem 3rem clamp(1.5rem,4vw,3rem); }
+  }
