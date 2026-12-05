@@ -190,3 +190,7 @@
   .contact-info p{ color:var(--ink-soft); margin:0 0 .6rem; }
   .contact-info a{ color:var(--ember); }
   .sum-row.hint > span:last-child{ white-space:normal; text-align:left; }
+  .gruppo{ margin-bottom:2.8rem; scroll-margin-top:1rem; }
+  .gruppo-head{ display:flex; flex-wrap:wrap; align-items:baseline; gap:.4rem 1rem; border-bottom:1px solid var(--line); padding-bottom:.7rem; margin-bottom:1.2rem; }
+  .gruppo-head h3{ font-size:1.6rem; }
+  .gruppo-head p{ margin:0; color:var(--ink-soft); font-size:.95rem; }
