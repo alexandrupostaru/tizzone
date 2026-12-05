@@ -1,0 +1,143 @@
+/* =====================================================================
+   TIZZONE · dati del negozio (blogger, prodotti, spedizioni)
+   Questo è l'unico file da modificare per cambiare prezzi, sconti,
+   spedizioni o aggiungere un blogger.
+   ===================================================================== */
+
+/* BLOGGER: un rigo per ogni blogger.
+   Link da dare al blogger:  https://tizzone.it/offerta.html?b=NOME
+   - nome:   come compare nella pagina
+   - codice: lo stesso codice promozionale creato su Stripe
+   - sconto: percentuale */
+const BLOGGER = {
+  esempio: { nome: "Blogger di esempio", codice: "ESEMPIO10", sconto: 10 }
+};
+
+/* TEMPI DI CONSEGNA */
+const CONSEGNA = {
+  normale: "Spedizione entro 15 giorni dal pagamento",
+  pronta:  "Pronta consegna: spediamo entro 5 giorni dal pagamento"
+};
+
+/* PRODOTTI
+   - pronta: true se il pezzo è già pronto in magazzino (spedizione in 5 giorni)
+   - varianti: ogni misura/versione ha prezzo, spedizione (in euro) e link Stripe.
+     spedizione: null = da confermare (si chiede il preventivo)
+     stripe: ""  = per ora solo su preventivo (il pulsante "Acquista online" non compare) */
+const PRODOTTI = [
+  { id: "ulivo", nome: "Ulivo", categoria: "Barbecue scultura · acciaio corten, taglio laser",
+    foto: ["img/ulivo-1.jpg","img/ulivo-2.jpg","img/ulivo-3.jpg","img/ulivo-4.jpg","img/ulivo-5.jpg","img/ulivo-6.jpg"],
+    breve: "Braciere scultoreo con banco di servizio abbinato e ulivo a taglio laser.",
+    desc: "Braciere scultoreo in acciaio corten con base a colonna e banco di servizio abbinato, decorato con un ulivo a taglio laser. Piano superiore con griglia removibile per la cottura, cassetto per la cenere e valvola per regolare l'aria. Banco con ripiani aperti per legna e utensili. Pezzo unico, saldato e rifinito a mano.",
+    pronta: false,
+    varianti: [
+      { nome: "Set completo: braciere + banco", misure: "Braciere 100×100 cm, H 91/105 cm · Banco 100×50×65 cm", prezzo: 3250, spedizione: 120, stripe: "" },
+      { nome: "Solo braciere", misure: "100×100 cm, H 91/105 cm", prezzo: 2400, spedizione: 70, stripe: "" },
+      { nome: "Solo banco", misure: "100×50×65 cm", prezzo: 850, spedizione: 50, stripe: "" }
+    ] },
+  { id: "cervo", nome: "Tizzone Cervo", categoria: "Barbecue scultura · acciaio corten, taglio laser",
+    foto: ["img/cervo-1.jpg","img/cervo-2.jpg","img/cervo-3.jpg","img/cervo-4.jpg","img/cervo-5.jpg"],
+    breve: "Un cervo quasi a grandezza naturale in corten traforato, con corpo brace estraibile.",
+    desc: "Il pezzo più scenografico della collezione: un cervo a grandezza quasi naturale in acciaio corten traforato, con corpo brace estraibile e griglia scola grassi in acciaio inox da 50×30 cm. Scultura da giardino di giorno, barbecue da vivere la sera.",
+    pronta: false,
+    varianti: [ { nome: "Tizzone Cervo", misure: "L 121 cm · H 147 cm", prezzo: 1480, spedizione: 50, stripe: "" } ] },
+  { id: "griglia", nome: "Griglia", categoria: "Accessorio · acciaio al carbonio",
+    foto: ["img/griglia.jpg"],
+    breve: "Griglia pesante in acciaio al carbonio da 10 mm, 45×45 cm.",
+    desc: "Griglia pesante in acciaio al carbonio da 10 mm: tiene il calore a lungo e lascia il segno sulla carne.",
+    pronta: false,
+    varianti: [ { nome: "Griglia 45×45", misure: "45×45 cm · spessore 10 mm", prezzo: 349, spedizione: null, stripe: "" } ] },
+  { id: "coperchio", nome: "Coperchio", categoria: "Accessorio · ferro verniciato",
+    foto: ["img/coperchio.jpg"],
+    breve: "Coperchio in ferro verniciato per coprire il piano del barbecue.",
+    desc: "Coperchio in ferro verniciato per coprire il piano quando il barbecue non è in uso.",
+    pronta: false,
+    varianti: [ { nome: "Coperchio", misure: "spessore 1 mm", prezzo: 199, spedizione: null, stripe: "" } ] },
+  { id: "utensili", nome: "Utensili", categoria: "Accessorio · acciaio inox e legno",
+    foto: ["img/utensili.jpg"],
+    breve: "Set di spatole in acciaio inox con manico in legno.",
+    desc: "Spatole in acciaio inox con manico in legno, per girare e servire direttamente sulla piastra.",
+    pronta: false,
+    varianti: [ { nome: "Set di spatole", misure: "", prezzo: 50, spedizione: null, stripe: "" } ] },
+  { id: "cubo", nome: "Cubo", categoria: "Porta legna scultura · acciaio corten 3 mm",
+    foto: ["img/cubo-1.jpg","img/cubo-2.jpg","img/cubo-3.jpg","img/cubo-4.jpg","img/cubo-5.jpg","img/cubo-6.jpg"],
+    breve: "Porta legna a cassa in corten da 3 mm, in due misure.",
+    desc: "Porta legna a cassa in acciaio corten da 3 mm, con una fessura verticale sul fronte che blocca i ceppi in posizione. Essenziale e robusto, prende la sua ruggine viva col tempo, dentro casa o fuori.",
+    pronta: false,
+    varianti: [
+      { nome: "33×33×33 cm", misure: "33×33×33 cm", prezzo: 170, spedizione: 20, stripe: "" },
+      { nome: "44×44×33 cm", misure: "44×44×33 cm", prezzo: 190, spedizione: 20, stripe: "" }
+    ] },
+  { id: "fiamma", nome: "Fiamma", categoria: "Porta legna scultura · acciaio corten",
+    foto: ["img/fiamma-1.jpg","img/fiamma-2.jpg","img/fiamma-3.jpg"],
+    breve: "Porta legna aperto con fiancate traforate a motivo di fiamma e maniglia.",
+    desc: "Porta legna a struttura aperta in acciaio corten, con due fiancate traforate a motivo di fiamma e maniglia integrata per il trasporto. Essenziale e scultoreo, lascia la legna in vista, dentro casa o fuori.",
+    pronta: false,
+    varianti: [
+      { nome: "51×30×35 cm", misure: "51×30×35 cm", prezzo: 195, spedizione: 20, stripe: "" },
+      { nome: "40×60×30 cm", misure: "40×60×30 cm", prezzo: 205, spedizione: 20, stripe: "" }
+    ] },
+  { id: "fioriera", nome: "Fioriera", categoria: "Arredo scultura · acciaio corten",
+    foto: ["img/fioriera-1.jpg","img/fioriera-2.jpg","img/fioriera-3.jpg","img/fioriera-4.jpg","img/fioriera-5.jpg"],
+    breve: "Fioriera in corten saldata e rifinita a mano, in oltre 30 misure.",
+    desc: "Fioriera in acciaio corten, saldata e rifinita a mano. La superficie si ossida naturalmente col tempo, per un arredo che invecchia bene sia in giardino che in terrazza. Disponibile in oltre 30 misure, e su misura a richiesta.",
+    pronta: false,
+    varianti: [
+      ["40×40×60",259.99],["40×40×80",299.99],["40×40×100",349.99],["50×50×50",279.99],["50×50×80",349.99],["50×50×100",469.99],
+      ["60×60×60",409.99],["70×70×70",489.99],["80×40×40",279.99],["80×40×80",499.99],["80×80×40",449.99],["80×80×60",579.99],
+      ["80×80×80",669.99],["90×30×80",499.99],["90×50×60",499.99],["100×40×40",309.99],["100×40×80",539.99],["100×50×50",489.99],
+      ["100×100×40",519.99],["100×100×60",679.99],["100×100×80",799.99],["100×100×100",899.99],["120×40×40",429.99],["120×40×80",619.99],
+      ["120×50×50",519.99],["120×50×60",579.99],["120×120×40",639.99],["120×120×60",819.99],["120×120×80",939.99],["140×140×40",819.99],
+      ["140×140×60",939.99],["140×140×80",999.99]
+    ].map(([m,p]) => ({ nome: m + " cm", misure: m + " cm", prezzo: p, spedizione: null, stripe: "" })) }
+];
+
+const WA = "393520599909";
+const MAIL = "info@tizzone.it";
+
+/* ---------------------------------------------------------------------
+   Da qui in giù non serve modificare nulla.
+   --------------------------------------------------------------------- */
+const KEY = "tizzone_blogger";
+
+function trovaBlogger(){
+  const p = new URLSearchParams(location.search);
+  const id = (p.get("b") || p.get("ref") || "").toLowerCase().trim();
+  if (id && BLOGGER[id]) { salvaBlogger(id); return id; }
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (s && BLOGGER[s.id] && Date.now() - s.t < 60 * 864e5) return s.id;
+  } catch (e) {}
+  return null;
+}
+function salvaBlogger(id){ try { localStorage.setItem(KEY, JSON.stringify({ id, t: Date.now() })); } catch (e) {} }
+function daCodice(c){
+  c = (c || "").toUpperCase().trim();
+  return Object.keys(BLOGGER).find(k => BLOGGER[k].codice.toUpperCase() === c) || null;
+}
+function euro(n){
+  const [i, d] = (Math.round(n * 100) / 100).toFixed(2).split(".");
+  return "€ " + i.replace(/\B(?=(\d{3})+(?!\d))/g, ".") + (d === "00" ? "" : "," + d);
+}
+function scontato(prezzo, bid){
+  const b = bid && BLOGGER[bid];
+  return b ? Math.round(prezzo * (100 - b.sconto)) / 100 : prezzo;
+}
+function messaggio(bid, prodotto){
+  const b = bid && BLOGGER[bid];
+  let t = prodotto ? `Ciao! Vorrei un preventivo per "${prodotto}".` : "Ciao! Vorrei informazioni sui vostri prodotti.";
+  if (b) t += ` Ho il codice sconto ${b.codice} (dal video di ${b.nome}).`;
+  return t;
+}
+function linkWA(bid, prodotto){ return `https://wa.me/${WA}?text=${encodeURIComponent(messaggio(bid, prodotto))}`; }
+function linkMail(bid, prodotto){
+  return `mailto:${MAIL}?subject=${encodeURIComponent(prodotto ? "Preventivo " + prodotto : "Richiesta informazioni")}&body=${encodeURIComponent(messaggio(bid, prodotto))}`;
+}
+function linkStripe(bid, stripe){
+  if (!stripe) return "";
+  const u = new URL(stripe);
+  if (bid && BLOGGER[bid]) u.searchParams.set("prefilled_promo_code", BLOGGER[bid].codice);
+  u.searchParams.set("client_reference_id", bid || "sito");
+  return u.toString();
+}
+function prezzoMin(p){ return Math.min(...p.varianti.map(v => v.prezzo)); }

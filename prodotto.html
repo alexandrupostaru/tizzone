@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tizzone</title>
+<meta name="description" content="Barbecue, porta legna e fioriere in acciaio corten fatti a mano a Cagli.">
+<meta name="robots" content="noindex, follow">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="stylesheet" href="shop.css">
+</head>
+<body>
+
+<div class="coupon-bar" id="coupon-bar" hidden></div>
+
+<div class="wrap top">
+  <a class="brand" href="offerta.html"><img src="img/favicon.png" alt="">Tizzone</a>
+  <a class="small" href="index.html">Vedi tutto il catalogo</a>
+</div>
+
+<main class="wrap">
+  <a class="back" href="offerta.html">← Tutti i prodotti</a>
+  <div class="pd" id="pd"></div>
+</main>
+
+<section class="help">
+  <div class="wrap">
+    <h2>Hai una domanda?</h2>
+    <p>Misure diverse, incisioni o un'idea tua: scrivici e ti rispondiamo noi, le persone che lo costruiscono.</p>
+    <div class="row">
+      <a class="btn btn-quote" id="help-wa" href="https://wa.me/393520599909">Scrivici su WhatsApp</a>
+      <a class="btn btn-ghost" id="help-mail" href="mailto:info@tizzone.it">info@tizzone.it</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Tizzone · Via dei Finale 20, 61043 Cagli (PU) · P.IVA IT02648860415 · <a href="privacy.html">Privacy</a>
+</footer>
+
+<a class="btn btn-quote sticky-wa" id="sticky-wa" href="https://wa.me/393520599909" aria-label="Scrivici su WhatsApp">WhatsApp</a>
+
+<script src="shop.js"></script>
+<script>
+const bid = trovaBlogger();
+const b = bid && BLOGGER[bid];
+const id = new URLSearchParams(location.search).get("p");
+const p = PRODOTTI.find(x => x.id === id);
+let sel = 0, foto = 0;
+
+if (!p) location.replace("offerta.html");
+
+function renderPage(){
+  document.title = `${p.nome} | Tizzone`;
+  if (b) {
+    const bar = document.getElementById("coupon-bar");
+    bar.hidden = false;
+    bar.innerHTML = `Codice <b>${b.codice}</b> attivo: −${b.sconto}% (dal video di ${b.nome})`;
+  }
+  const many = p.varianti.length > 4;
+  const opts = p.varianti.length === 1 ? "" : `
+    <p class="opt-label">${many ? "Scegli la misura" : "Scegli la versione"}</p>
+    <div class="opts">
+      ${many
+        ? `<select id="var-select" aria-label="Misura">${p.varianti.map((v, i) => `<option value="${i}">${v.nome} · ${euro(scontato(v.prezzo, bid))}</option>`).join("")}</select>`
+        : p.varianti.map((v, i) => `
+          <label class="opt" data-i="${i}">
+            <input type="radio" name="v" value="${i}">
+            <span>${v.nome}${v.misure && v.misure !== v.nome ? `<small>${v.misure}</small>` : ""}</span>
+            <span class="op">${euro(scontato(v.prezzo, bid))}</span>
+          </label>`).join("")}
+    </div>`;
+  document.getElementById("pd").innerHTML = `
+    <div>
+      <div class="gal-main"><img id="main-img" src="${p.foto[0]}" alt="${p.nome}"></div>
+      ${p.foto.length > 1 ? `<div class="thumbs">${p.foto.map((f, i) => `<button type="button" data-f="${i}" aria-label="Foto ${i + 1}"><img src="${f}" alt="" loading="lazy"></button>`).join("")}</div>` : ""}
+    </div>
+    <div>
+      <p class="eyebrow">${p.categoria}</p>
+      <h1>${p.nome}${p.pronta ? '<span class="badge">Pronta consegna</span>' : ""}</h1>
+      <p class="lead">${p.desc}</p>
+      ${opts}
+      <div class="sum" id="sum"></div>
+      <div class="btns" id="btns"></div>
+      <div class="delivery">
+        <span>🚚 <strong>${p.pronta ? CONSEGNA.pronta : CONSEGNA.normale}</strong></span>
+        ${p.pronta ? "" : `<span>Se il pezzo è già pronto in magazzino spediamo entro 5 giorni. Chiedici su WhatsApp.</span>`}
+        <span>Spedizione in tutta Italia. Ogni pezzo è fatto a mano a Cagli.</span>
+      </div>
+    </div>`;
+
+  document.querySelectorAll(".thumbs button").forEach(btn => btn.addEventListener("click", () => { foto = +btn.dataset.f; updateFoto(); }));
+  document.querySelectorAll(".opt input").forEach(r => r.addEventListener("change", () => { sel = +r.value; update(); }));
+  const s = document.getElementById("var-select");
+  if (s) s.addEventListener("change", () => { sel = +s.value; update(); });
+  updateFoto(); update();
+}
+
+function updateFoto(){
+  document.getElementById("main-img").src = p.foto[foto];
+  document.querySelectorAll(".thumbs button").forEach((x, i) => x.classList.toggle("on", i === foto));
+}
+
+function update(){
+  const v = p.varianti[sel];
+  document.querySelectorAll(".opt").forEach((o, i) => { o.classList.toggle("on", i === sel); o.querySelector("input").checked = i === sel; });
+  const prezzo = v.prezzo, finale = scontato(prezzo, bid);
+  const sped = v.spedizione;
+  const tot = finale + (sped || 0);
+  document.getElementById("sum").innerHTML = `
+    <div class="sum-row"><span>${p.varianti.length > 1 ? v.nome : "Prezzo"}</span><span>${euro(prezzo)}</span></div>
+    ${b ? `<div class="sum-row disc"><span>Sconto ${b.codice} (−${b.sconto}%)</span><span>− ${euro(prezzo - finale)}</span></div>` : ""}
+    <div class="sum-row"><span>Spedizione</span><span class="${sped == null ? "muted" : ""}">${sped == null ? "da confermare" : euro(sped)}</span></div>
+    <div class="sum-row tot"><span>Totale</span><span>${euro(tot)}${sped == null ? " + sped." : ""}</span></div>`;
+  const nome = p.varianti.length > 1 ? `${p.nome} (${v.nome})` : p.nome;
+  const buy = linkStripe(bid, v.stripe);
+  document.getElementById("btns").innerHTML = `
+    ${buy ? `<a class="btn btn-buy" href="${buy}">Acquista online · ${euro(tot)}</a>` : ""}
+    <a class="btn btn-quote" href="${linkWA(bid, nome)}">Chiedi preventivo su WhatsApp</a>
+    <a class="btn btn-ghost" href="${linkMail(bid, nome)}">Chiedi per email</a>`;
+  document.getElementById("help-wa").href = linkWA(bid, nome);
+  document.getElementById("sticky-wa").href = linkWA(bid, nome);
+  document.getElementById("help-mail").href = linkMail(bid, nome);
+}
+
+if (p) renderPage();
+</script>
+</body>
+</html>
