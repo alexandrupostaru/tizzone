@@ -137,3 +137,4 @@
     .h2-cap h1{ font-size:clamp(2.4rem,4vw,3.6rem); text-shadow:none; }
     .h2-text{ padding:1.2rem 3rem 3rem clamp(1.5rem,4vw,3rem); }
   }
+  .h2-text .code-box{ margin-top:1.2rem; }

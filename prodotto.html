@@ -100,32 +100,8 @@ function renderPage(){
   document.querySelectorAll(".opt input").forEach(r => r.addEventListener("change", () => { sel = +r.value; if (p.varianti[sel].foto != null) { foto = p.varianti[sel].foto; updateFoto(); } update(); }));
   const s = document.getElementById("var-select");
   if (s) s.addEventListener("change", () => { sel = +s.value; update(); });
-  renderCodeBox();
+  renderCodeBox(id => { bid = id; b = id && BLOGGER[id]; renderPage(); });
   updateFoto(); update();
-}
-
-function renderCodeBox(){
-  const box = document.getElementById("code-box");
-  if (b) {
-    box.innerHTML = `<div class="code-ok"><span>✓ Codice <b>${b.codice}</b> applicato: −${b.sconto}%${b.omaggio ? ` + ${testoOmaggio(bid)} in omaggio` : ""}</span><button type="button" id="code-remove">Rimuovi</button></div>`;
-    document.getElementById("code-remove").addEventListener("click", () => {
-      try { localStorage.removeItem(KEY); } catch (e) {}
-      bid = null; b = null; renderPage();
-    });
-  } else {
-    box.innerHTML = `
-      <form class="code-form" id="code-form">
-        <label for="code-input">Hai un codice sconto?</label>
-        <div><input id="code-input" placeholder="Scrivi il codice" autocomplete="off"><button class="btn btn-ghost" type="submit">Applica</button></div>
-        <small id="code-err" class="code-err" hidden>Codice non valido, controlla e riprova.</small>
-      </form>`;
-    document.getElementById("code-form").addEventListener("submit", e => {
-      e.preventDefault();
-      const id = daCodice(document.getElementById("code-input").value);
-      if (id) { bid = id; b = BLOGGER[id]; salvaBlogger(id); renderPage(); }
-      else document.getElementById("code-err").hidden = false;
-    });
-  }
 }
 
 function updateFoto(){

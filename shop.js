@@ -170,3 +170,31 @@ function testoOmaggio(bid){
   const b = bid && BLOGGER[bid];
   return b && b.omaggio ? b.omaggio.map(o => o.nome).join(" + ") : "";
 }
+
+/* Campo "Hai un codice sconto?" (o conferma del codice applicato) dentro #code-box.
+   onChange(id) viene chiamato con l'id del blogger, o null quando il codice viene tolto. */
+function renderCodeBox(onChange){
+  const box = document.getElementById("code-box");
+  const bid = trovaBlogger(), b = bid && BLOGGER[bid];
+  if (b) {
+    box.innerHTML = `<div class="code-ok"><span>✓ Codice <b>${b.codice}</b> applicato: −${b.sconto}%${b.omaggio ? ` + ${testoOmaggio(bid)} in omaggio` : ""}</span><button type="button" id="code-remove">Rimuovi</button></div>`;
+    document.getElementById("code-remove").addEventListener("click", () => {
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      history.replaceState(null, "", location.pathname + location.search.replace(/([?&])(b|ref)=[^&]*&?/g, "$1").replace(/[?&]$/, ""));
+      onChange(null);
+    });
+  } else {
+    box.innerHTML = `
+      <form class="code-form" id="code-form">
+        <label for="code-input">Hai un codice sconto?</label>
+        <div><input id="code-input" placeholder="Scrivi il codice" autocomplete="off"><button class="btn btn-ghost" type="submit">Applica</button></div>
+        <small id="code-err" class="code-err" hidden>Codice non valido, controlla e riprova.</small>
+      </form>`;
+    document.getElementById("code-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const id = daCodice(document.getElementById("code-input").value);
+      if (id) { salvaBlogger(id); onChange(id); }
+      else document.getElementById("code-err").hidden = false;
+    });
+  }
+}
