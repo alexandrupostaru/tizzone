@@ -8,10 +8,17 @@
    Link da dare al blogger:  https://tizzone.it/offerta.html?b=NOME
    - nome:   come compare nella pagina
    - codice: lo stesso codice promozionale creato su Stripe
-   - sconto: percentuale */
+   - sconto: percentuale
+   - omaggio: (facoltativo) prodotti regalati con questo codice */
 const BLOGGER = {
-  esempio: { nome: "Blogger di esempio", codice: "ESEMPIO10", sconto: 10 }
+  sashaelena: { nome: "Sasha Elena", codice: "SASHAELENA", sconto: 10,
+                omaggio: [ { nome: "Griglia 45×45", valore: 349 }, { nome: "Coperchio", valore: 199 } ] }
 };
+
+/* SPEDIZIONE GRATIS: fino a questa data (compresa) la spedizione è gratis.
+   Il prezzo della spedizione resta visibile barrato, con il risparmio.
+   Metti null per togliere la promozione. */
+const SPEDIZIONE_GRATIS_FINO_AL = "2026-12-31";
 
 /* TEMPI DI CONSEGNA */
 const CONSEGNA = {
@@ -46,19 +53,19 @@ const PRODOTTI = [
     breve: "Griglia pesante in acciaio al carbonio da 10 mm, 45×45 cm.",
     desc: "Griglia pesante in acciaio al carbonio da 10 mm: tiene il calore a lungo e lascia il segno sulla carne.",
     pronta: false,
-    varianti: [ { nome: "Griglia 45×45", misure: "45×45 cm · spessore 10 mm", prezzo: 349, spedizione: null, stripe: "" } ] },
+    varianti: [ { nome: "Griglia 45×45", misure: "45×45 cm · spessore 10 mm", prezzo: 349, spedizione: 10, stripe: "" } ] },
   { id: "coperchio", nome: "Coperchio", categoria: "Accessorio · ferro verniciato",
     foto: ["img/coperchio.jpg"],
     breve: "Coperchio in ferro verniciato per coprire il piano del barbecue.",
     desc: "Coperchio in ferro verniciato per coprire il piano quando il barbecue non è in uso.",
     pronta: false,
-    varianti: [ { nome: "Coperchio", misure: "spessore 1 mm", prezzo: 199, spedizione: null, stripe: "" } ] },
+    varianti: [ { nome: "Coperchio", misure: "spessore 1 mm", prezzo: 199, spedizione: 10, stripe: "" } ] },
   { id: "utensili", nome: "Utensili", categoria: "Accessorio · acciaio inox e legno",
     foto: ["img/utensili.jpg"],
     breve: "Set di spatole in acciaio inox con manico in legno.",
     desc: "Spatole in acciaio inox con manico in legno, per girare e servire direttamente sulla piastra.",
     pronta: false,
-    varianti: [ { nome: "Set di spatole", misure: "", prezzo: 50, spedizione: null, stripe: "" } ] },
+    varianti: [ { nome: "Set di spatole", misure: "", prezzo: 50, spedizione: 10, stripe: "" } ] },
   { id: "cubo", nome: "Cubo", categoria: "Porta legna scultura · acciaio corten 3 mm",
     foto: ["img/cubo-1.jpg","img/cubo-2.jpg","img/cubo-3.jpg","img/cubo-4.jpg","img/cubo-5.jpg","img/cubo-6.jpg"],
     breve: "Porta legna a cassa in corten da 3 mm, in due misure.",
@@ -89,7 +96,7 @@ const PRODOTTI = [
       ["100×100×40",519.99],["100×100×60",679.99],["100×100×80",799.99],["100×100×100",899.99],["120×40×40",429.99],["120×40×80",619.99],
       ["120×50×50",519.99],["120×50×60",579.99],["120×120×40",639.99],["120×120×60",819.99],["120×120×80",939.99],["140×140×40",819.99],
       ["140×140×60",939.99],["140×140×80",999.99]
-    ].map(([m,p]) => ({ nome: m + " cm", misure: m + " cm", prezzo: p, spedizione: null, stripe: "" })) }
+    ].map(([m,p]) => ({ nome: m + " cm", misure: m + " cm", prezzo: p, spedizione: 50, stripe: "" })) }
 ];
 
 const WA = "393520599909";
@@ -126,7 +133,7 @@ function scontato(prezzo, bid){
 function messaggio(bid, prodotto){
   const b = bid && BLOGGER[bid];
   let t = prodotto ? `Ciao! Vorrei un preventivo per "${prodotto}".` : "Ciao! Vorrei informazioni sui vostri prodotti.";
-  if (b) t += ` Ho il codice sconto ${b.codice} (dal video di ${b.nome}).`;
+  if (b) t += ` Ho il codice sconto ${b.codice} (dal video di ${b.nome})${b.omaggio ? " con " + testoOmaggio(bid) + " in omaggio" : ""}.`;
   return t;
 }
 function linkWA(bid, prodotto){ return `https://wa.me/${WA}?text=${encodeURIComponent(messaggio(bid, prodotto))}`; }
@@ -140,4 +147,25 @@ function linkStripe(bid, stripe){
   u.searchParams.set("client_reference_id", bid || "sito");
   return u.toString();
 }
-function prezzoMin(p){ return Math.min(...p.varianti.map(v => v.prezzo)); }
+/* prezzo mostrato nella lista: quello della prima versione ("da" se è la più economica e ce ne sono altre) */
+function prezzoVetrina(p){
+  const v0 = p.varianti[0].prezzo, min = Math.min(...p.varianti.map(v => v.prezzo));
+  return { prezzo: v0, da: p.varianti.length > 1 && v0 === min };
+}
+
+function spedizioneGratis(){
+  if (!SPEDIZIONE_GRATIS_FINO_AL) return false;
+  return new Date() <= new Date(SPEDIZIONE_GRATIS_FINO_AL + "T23:59:59+01:00");
+}
+function dataFinePromo(){
+  const [y, m, d] = SPEDIZIONE_GRATIS_FINO_AL.split("-");
+  return `${+d}/${+m}/${y}`;
+}
+function valoreOmaggio(bid){
+  const b = bid && BLOGGER[bid];
+  return b && b.omaggio ? b.omaggio.reduce((t, o) => t + o.valore, 0) : 0;
+}
+function testoOmaggio(bid){
+  const b = bid && BLOGGER[bid];
+  return b && b.omaggio ? b.omaggio.map(o => o.nome).join(" + ") : "";
+}

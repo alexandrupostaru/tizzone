@@ -52,10 +52,15 @@ if (!p) location.replace("offerta.html");
 
 function renderPage(){
   document.title = `${p.nome} | Tizzone`;
+  if (!b && spedizioneGratis()) {
+    const bar = document.getElementById("coupon-bar");
+    bar.hidden = false;
+    bar.innerHTML = `🚚 Spedizione gratis per gli ordini fino al ${dataFinePromo()}`;
+  }
   if (b) {
     const bar = document.getElementById("coupon-bar");
     bar.hidden = false;
-    bar.innerHTML = `Codice <b>${b.codice}</b> attivo: −${b.sconto}% (dal video di ${b.nome})`;
+    bar.innerHTML = `Codice <b>${b.codice}</b> attivo: −${b.sconto}%${b.omaggio ? ` + ${testoOmaggio(bid)} in omaggio` : ""}${spedizioneGratis() ? " · spedizione gratis" : ""}`;
   }
   const many = p.varianti.length > 4;
   const opts = p.varianti.length === 1 ? "" : `
@@ -105,13 +110,17 @@ function update(){
   const v = p.varianti[sel];
   document.querySelectorAll(".opt").forEach((o, i) => { o.classList.toggle("on", i === sel); o.querySelector("input").checked = i === sel; });
   const prezzo = v.prezzo, finale = scontato(prezzo, bid);
-  const sped = v.spedizione;
-  const tot = finale + (sped || 0);
+  const sped = v.spedizione, gratis = spedizioneGratis() && sped != null;
+  const tot = finale + (gratis ? 0 : (sped || 0));
+  const omaggio = valoreOmaggio(bid);
+  const risparmio = (prezzo - finale) + (gratis ? sped : 0) + omaggio;
   document.getElementById("sum").innerHTML = `
     <div class="sum-row"><span>${p.varianti.length > 1 ? v.nome : "Prezzo"}</span><span>${euro(prezzo)}</span></div>
     ${b ? `<div class="sum-row disc"><span>Sconto ${b.codice} (−${b.sconto}%)</span><span>− ${euro(prezzo - finale)}</span></div>` : ""}
-    <div class="sum-row"><span>Spedizione</span><span class="${sped == null ? "muted" : ""}">${sped == null ? "da confermare" : euro(sped)}</span></div>
-    <div class="sum-row tot"><span>Totale</span><span>${euro(tot)}${sped == null ? " + sped." : ""}</span></div>`;
+    ${omaggio ? `<div class="sum-row disc"><span>🎁 In omaggio: ${testoOmaggio(bid)}</span><span><s class="muted">${euro(omaggio)}</s> Gratis</span></div>` : ""}
+    <div class="sum-row ${gratis ? "disc" : ""}"><span>Spedizione${gratis ? ` gratis fino al ${dataFinePromo()}` : ""}</span><span>${sped == null ? '<span class="muted">da confermare</span>' : gratis ? `<s class="muted">${euro(sped)}</s> Gratis` : euro(sped)}</span></div>
+    <div class="sum-row tot"><span>Totale</span><span>${euro(tot)}${sped == null ? " + sped." : ""}</span></div>
+    ${risparmio > 0 ? `<div class="save">Risparmi ${euro(risparmio)}</div>` : ""}`;
   const nome = p.varianti.length > 1 ? `${p.nome} (${v.nome})` : p.nome;
   const buy = linkStripe(bid, v.stripe);
   document.getElementById("btns").innerHTML = `

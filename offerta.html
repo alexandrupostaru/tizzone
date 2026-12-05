@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="shop.css">
 </head>
 <body>
+<div class="coupon-bar" id="promo-bar" hidden></div>
 
 <div class="wrap top">
   <a class="brand" href="index.html"><img src="img/favicon.png" alt="">Tizzone</a>
@@ -31,6 +32,7 @@
         <span class="code" id="code"></span>
         <span class="lab" id="pct"></span>
         <button type="button" id="copy">Copia</button>
+        <span class="gift" id="gift" hidden></span>
       </div>
 
       <form class="coupon-form" id="coupon-form" hidden>
@@ -81,17 +83,25 @@ let bid = trovaBlogger();
 
 function render(){
   const b = bid && BLOGGER[bid];
+  if (spedizioneGratis()) {
+    const pb = document.getElementById("promo-bar");
+    pb.hidden = false;
+    pb.innerHTML = `🚚 <strong>Spedizione gratis</strong> per gli ordini ricevuti fino al ${dataFinePromo()}`;
+  }
   document.getElementById("coupon").hidden = !b;
   document.getElementById("coupon-form").hidden = !!b;
   if (b) {
     document.getElementById("code").textContent = b.codice;
     document.getElementById("pct").textContent = `−${b.sconto}% su tutto`;
+    const g = document.getElementById("gift");
+    g.hidden = !b.omaggio;
+    if (b.omaggio) g.innerHTML = `🎁 In più, in omaggio con ogni ordine: <strong>${testoOmaggio(bid)}</strong> (valore ${euro(valoreOmaggio(bid))})`;
     document.getElementById("hello").textContent = `Offerta riservata · dal video di ${b.nome}`;
   }
   const grid = document.getElementById("grid");
   grid.innerHTML = "";
   PRODOTTI.forEach(p => {
-    const min = prezzoMin(p), da = p.varianti.length > 1 ? "da " : "";
+    const pv = prezzoVetrina(p), min = pv.prezzo, da = pv.da ? "da " : "";
     const url = `prodotto.html?p=${p.id}`;
     const card = document.createElement("article");
     card.className = "card";
@@ -104,6 +114,7 @@ function render(){
           ${b ? `<span class="old">${da}${euro(min)}</span><span class="new">${da}${euro(scontato(min, bid))}</span><span class="note">con ${b.codice}</span>`
               : `<span class="new">${da}${euro(min)}</span>`}
         </div>
+        ${spedizioneGratis() && p.varianti[0].spedizione != null ? `<p class="ship free">Spedizione <s>${euro(p.varianti[0].spedizione)}</s> <strong>gratis</strong> fino al ${dataFinePromo()}</p>` : ""}
         <p class="ship">${p.pronta ? CONSEGNA.pronta : CONSEGNA.normale}</p>
         <div class="btns">
           <a class="btn btn-buy" href="${url}">Vedi il prodotto</a>
