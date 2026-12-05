@@ -9,10 +9,13 @@
    - nome:   come compare nella pagina
    - codice: lo stesso codice promozionale creato su Stripe
    - sconto: percentuale
-   - omaggio: (facoltativo) prodotti regalati con questo codice */
+   - omaggio: (facoltativo) prodotti regalati con questo codice.
+       "regali" = cosa si regala, "con" = per quale acquisto (scritto per il cliente).
+       Il regalo vale solo per le versioni dei prodotti che hanno  omaggio: true */
 const BLOGGER = {
   sashaelena: { nome: "Sasha Elena", codice: "SASHAELENA", sconto: 10,
-                omaggio: [ { nome: "Griglia 45×45", valore: 349 }, { nome: "Coperchio", valore: 199 } ] }
+                omaggio: { regali: [ { nome: "Griglia 45×45", valore: 349 }, { nome: "Coperchio", valore: 199 } ],
+                           con: "il braciere Ulivo" } }
 };
 
 /* SPEDIZIONE GRATIS: fino a questa data (compresa) la spedizione è gratis.
@@ -40,7 +43,7 @@ const PRODOTTI = [
     pronta: false,
     varianti: [
       { nome: "Set completo: braciere + banco", foto: 0, misure: "Braciere 100×100 cm, H 91/105 cm · Banco 100×50×65 cm", prezzo: 3250, spedizione: 120, stripe: "" },
-      { nome: "Solo braciere", foto: 1, misure: "100×100 cm, H 91/105 cm", prezzo: 2400, spedizione: 70, stripe: "" },
+      { nome: "Solo braciere", foto: 1, omaggio: true, misure: "100×100 cm, H 91/105 cm", prezzo: 2400, spedizione: 70, stripe: "" },
       { nome: "Solo banco", foto: 4, misure: "100×50×65 cm", prezzo: 850, spedizione: 50, stripe: "" }
     ] },
   { id: "cervo", nome: "Tizzone Cervo", categoria: "Barbecue scultura · acciaio corten, taglio laser",
@@ -131,15 +134,15 @@ function scontato(prezzo, bid){
   const b = bid && BLOGGER[bid];
   return b ? Math.round(prezzo * (100 - b.sconto)) / 100 : prezzo;
 }
-function messaggio(bid, prodotto){
+function messaggio(bid, prodotto, variante){
   const b = bid && BLOGGER[bid];
   let t = prodotto ? `Ciao! Vorrei un preventivo per "${prodotto}".` : "Ciao! Vorrei informazioni sui vostri prodotti.";
-  if (b) t += ` Ho il codice sconto ${b.codice} (dal video di ${b.nome})${b.omaggio ? " con " + testoOmaggio(bid) + " in omaggio" : ""}.`;
+  if (b) t += ` Ho il codice sconto ${b.codice} (dal video di ${b.nome})${haOmaggio(bid, variante) ? " con " + testoOmaggio(bid) + " in omaggio" : ""}.`;
   return t;
 }
-function linkWA(bid, prodotto){ return `https://wa.me/${WA}?text=${encodeURIComponent(messaggio(bid, prodotto))}`; }
-function linkMail(bid, prodotto){
-  return `mailto:${MAIL}?subject=${encodeURIComponent(prodotto ? "Preventivo " + prodotto : "Richiesta informazioni")}&body=${encodeURIComponent(messaggio(bid, prodotto))}`;
+function linkWA(bid, prodotto, variante){ return `https://wa.me/${WA}?text=${encodeURIComponent(messaggio(bid, prodotto, variante))}`; }
+function linkMail(bid, prodotto, variante){
+  return `mailto:${MAIL}?subject=${encodeURIComponent(prodotto ? "Preventivo " + prodotto : "Richiesta informazioni")}&body=${encodeURIComponent(messaggio(bid, prodotto, variante))}`;
 }
 function linkStripe(bid, stripe){
   if (!stripe) return "";
@@ -162,13 +165,21 @@ function dataFinePromo(){
   const [y, m, d] = SPEDIZIONE_GRATIS_FINO_AL.split("-");
   return `${+d}/${+m}/${y}`;
 }
-function valoreOmaggio(bid){
+function haOmaggio(bid, variante){
   const b = bid && BLOGGER[bid];
-  return b && b.omaggio ? b.omaggio.reduce((t, o) => t + o.valore, 0) : 0;
+  return !!(b && b.omaggio && variante && variante.omaggio);
+}
+function valoreOmaggio(bid, variante){
+  return haOmaggio(bid, variante) ? BLOGGER[bid].omaggio.regali.reduce((t, o) => t + o.valore, 0) : 0;
 }
 function testoOmaggio(bid){
   const b = bid && BLOGGER[bid];
-  return b && b.omaggio ? b.omaggio.map(o => o.nome).join(" + ") : "";
+  return b && b.omaggio ? b.omaggio.regali.map(o => o.nome).join(" + ") : "";
+}
+/* es. "Griglia 45×45 + Coperchio in omaggio con il braciere Ulivo" */
+function frasOmaggio(bid){
+  const b = bid && BLOGGER[bid];
+  return b && b.omaggio ? `${testoOmaggio(bid)} in omaggio con ${b.omaggio.con}` : "";
 }
 
 /* Campo "Hai un codice sconto?" (o conferma del codice applicato) dentro #code-box.
@@ -177,7 +188,7 @@ function renderCodeBox(onChange){
   const box = document.getElementById("code-box");
   const bid = trovaBlogger(), b = bid && BLOGGER[bid];
   if (b) {
-    box.innerHTML = `<div class="code-ok"><span>✓ Codice <b>${b.codice}</b> applicato: −${b.sconto}%${b.omaggio ? ` + ${testoOmaggio(bid)} in omaggio` : ""}</span><button type="button" id="code-remove">Rimuovi</button></div>`;
+    box.innerHTML = `<div class="code-ok"><span>✓ Codice <b>${b.codice}</b> applicato: −${b.sconto}% su tutto${b.omaggio ? ` · ${frasOmaggio(bid)}` : ""}</span><button type="button" id="code-remove">Rimuovi</button></div>`;
     document.getElementById("code-remove").addEventListener("click", () => {
       try { localStorage.removeItem(KEY); } catch (e) {}
       history.replaceState(null, "", location.pathname + location.search.replace(/([?&])(b|ref)=[^&]*&?/g, "$1").replace(/[?&]$/, ""));
