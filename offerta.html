@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Offerta riservata | Tizzone</title>
+<meta name="description" content="Barbecue, porta legna e fioriere in acciaio corten fatti a mano a Cagli. Offerta riservata a chi arriva dai video dei nostri amici creator.">
+<meta name="robots" content="noindex, follow">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<meta property="og:title" content="Tizzone | Offerta riservata">
+<meta property="og:description" content="Barbecue e arredi in acciaio corten fatti a mano. Usa il codice sconto del video.">
+<meta property="og:image" content="https://tizzone.it/img/og.jpg">
+<link rel="stylesheet" href="shop.css">
+</head>
+<body>
+<div class="coupon-bar" id="promo-bar" hidden></div>
+
+<div class="wrap top">
+  <a class="brand" href="index.html"><img src="img/favicon.png" alt="">Tizzone</a>
+  <a class="small" href="index.html">Vedi tutto il catalogo</a>
+</div>
+
+<section class="hero2">
+  <div class="h2-photo"><img src="img/ulivo-giardino.jpg" alt="Braciere Ulivo Tizzone acceso in giardino, con la legna nel banco"></div>
+  <div class="h2-cap">
+    <p class="eyebrow" id="hello">Offerta riservata</p>
+    <h1>Barbecue e arredi in acciaio corten, fatti a mano a Cagli.</h1>
+  </div>
+  <div class="h2-text">
+    <p class="lead">Hai visto i nostri pezzi nel video? Scrivi qui sotto il codice sconto del blogger e vedrai subito i prezzi scontati. Puoi comprare online oppure chiederci un preventivo su misura.</p>
+      <div class="code-box" id="code-box"></div>
+    <a class="btn btn-buy h2-cta" href="#prodotti">Scegli il tuo pezzo ↓</a>
+  </div>
+</section>
+
+<div class="wrap steps">
+  <div class="step"><b>1</b><span>Scegli il modello che ti piace qui sotto.</span></div>
+  <div class="step"><b>2</b><span>Apri il prodotto e premi <strong>Acquista online</strong> (lo sconto si applica da solo) o <strong>Chiedi preventivo</strong>.</span></div>
+  <div class="step"><b>3</b><span>Spediamo entro 15 giorni dal pagamento, entro 5 se il pezzo è già pronto.</span></div>
+</div>
+
+<section class="products" id="prodotti">
+  <div class="wrap">
+    <h2>Scegli il tuo pezzo</h2>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="help">
+  <div class="wrap">
+    <h2>Vuoi qualcosa su misura?</h2>
+    <p>Misure diverse, incisioni, un nome o un disegno tuo: scrivici e ti facciamo un preventivo. Il codice sconto vale anche per i pezzi su misura.</p>
+    <div class="row">
+      <a class="btn btn-quote" id="help-wa" href="https://wa.me/393520599909">Scrivici su WhatsApp</a>
+      <a class="btn btn-ghost" id="help-mail" href="mailto:info@tizzone.it">info@tizzone.it</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Tizzone · Via dei Finale 20, 61043 Cagli (PU) · P.IVA IT02648860415 · <a href="privacy.html">Privacy</a>
+</footer>
+
+<a class="btn btn-quote sticky-wa" id="sticky-wa" href="https://wa.me/393520599909" aria-label="Scrivici su WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg>
+  WhatsApp
+</a>
+
+<script src="shop.js"></script>
+<script>
+let bid = trovaBlogger();
+
+function render(){
+  const b = bid && BLOGGER[bid];
+  if (spedizioneGratis()) {
+    const pb = document.getElementById("promo-bar");
+    pb.hidden = false;
+    pb.innerHTML = `🚚 <strong>Spedizione gratis</strong> per gli ordini ricevuti fino al ${dataFinePromo()}`;
+  }
+  document.getElementById("hello").textContent = b ? `Offerta riservata · dal video di ${b.nome}` : "Offerta riservata";
+  renderCodeBox(id => { bid = id; render(); });
+  const grid = document.getElementById("grid");
+  grid.innerHTML = "";
+  PRODOTTI.forEach(p => {
+    const pv = prezzoVetrina(p), min = pv.prezzo, da = pv.da ? "da " : "";
+    const url = `prodotto.html?p=${p.id}`;
+    const card = document.createElement("article");
+    card.className = "card";
+    card.innerHTML = `
+      <a href="${url}" class="card-link"><img src="${p.foto[0]}" alt="${p.nome}" loading="lazy"></a>
+      <div class="card-body">
+        <h3><a href="${url}" class="card-link">${p.nome}</a></h3>
+        <p class="desc">${p.breve}</p>
+        <div class="price">
+          ${b ? `<span class="old">${da}${euro(min)}</span><span class="new">${da}${euro(scontato(min, bid))}</span><span class="note">con ${b.codice}</span>`
+              : `<span class="new">${da}${euro(min)}</span>`}
+        </div>
+        ${spedizioneGratis() && p.varianti[0].spedizione != null ? `<p class="ship free">Spedizione <s>${euro(p.varianti[0].spedizione)}</s> <strong>gratis</strong> fino al ${dataFinePromo()}</p>` : ""}
+        <p class="ship">${p.pronta ? CONSEGNA.pronta : CONSEGNA.normale}</p>
+        <div class="btns">
+          <a class="btn btn-buy" href="${url}">Vedi il prodotto</a>
+          <a class="btn btn-quote" href="${linkWA(bid, p.nome)}">Chiedi preventivo su WhatsApp</a>
+        </div>
+      </div>`;
+    grid.appendChild(card);
+  });
+  document.getElementById("help-wa").href = linkWA(bid);
+  document.getElementById("sticky-wa").href = linkWA(bid);
+  document.getElementById("help-mail").href = linkMail(bid);
+}
+
+render();
+</script>
+</body>
+</html>
